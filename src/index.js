@@ -2,11 +2,44 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
+const skills = [
+    {
+        skill: "HTML+CSS",
+        level: "advanced",
+        color: "#2662EA",
+    },
+    {
+        skill: "JavaScript",
+        level: "advanced",
+        color: "#EFD81D",
+    },
+    {
+        skill: "Web Design",
+        level: "advanced",
+        color: "#C3DCAF",
+    },
+    {
+        skill: "Git and GitHub",
+        level: "intermediate",
+        color: "#E84F33",
+    },
+    {
+        skill: "React",
+        level: "advanced",
+        color: "#60DAFB",
+    },
+    {
+        skill: "Svelte",
+        level: "beginner",
+        color: "#FF3B00",
+    },
+];
+
 const myData = {
     img: "/profile.jpg",
     name: "Ido Maori",
     bio: "Full - stack web developer, just graduated from the Academic of Tel - Aviv Jaffe , when I'm not coding I like to watch football games and nba, meet with friends and watch netflix physologis series.",
-    skills: ["git + github", "java", "java-script", "phyton", "c", "c++"],
+    skills: skills,
 };
 
 function App() {
@@ -49,21 +82,30 @@ function Intro() {
     );
 }
 
-function Skill(props) {
+function Skill({ skill, color, level }) {
     return (
-        <li className="skill">
-            <span>{props.skill}</span>
-        </li>
+        <div className="skill" style={{ backgroundColor: color }}>
+            <span>{skill}</span>
+            <span>
+                {level === "beginner" && "👶"}
+                {level === "intermediate" && "👍"}
+                {level === "advanced" && "😎"}
+            </span>
+        </div>
     );
 }
 
 function SkillList() {
     return (
-        <ul className="skill-list">
+        <div className="skill-list">
             {myData.skills.map((skill) => (
-                <Skill skill={skill} />
+                <Skill
+                    skill={skill.skill}
+                    color={skill.color}
+                    level={skill.level}
+                />
             ))}
-        </ul>
+        </div>
     );
 }
 const rootElement = document.getElementById("root");
